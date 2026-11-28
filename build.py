@@ -470,7 +470,7 @@ def build():
 {sh("Hizmetlerimiz", "Su deposu temizliği, dezenfeksiyon, yalıtım ve ekipman bakımı hizmetlerini aynı ekiple sunuyoruz.")}
 <div class="three">
 {tlist([(s["slug"]+".html", s["img"], s["name"], KISA[s["slug"]]) for s in SERVICES[:2]])}
-<a class="mid rv" href="su-deposu-temizligi.html"><img src="assets/img/temizlik.jpg" alt="Basınçlı suyla depo duvarı yıkama" loading="lazy"><span>Su Deposu Temizliği</span></a>
+<a class="mid rv" href="su-deposu-temizligi.html"><img src="assets/img/temizlik.jpg" alt="Koruyucu kıyafetli personel basınçlı suyla yıkama yapıyor" loading="lazy"><span>Su Deposu Temizliği</span></a>
 {tlist([(s["slug"]+".html", s["img"], s["name"], KISA[s["slug"]]) for s in SERVICES[2:]])}
 </div>
 {wabar()}
@@ -512,7 +512,7 @@ def build():
 <p>Binalara gelen şebeke suyu temiz olsa bile su, musluğa ulaşmadan önce depoda bekler. Bakımı yapılmayan depolarda biriken tortu ve biyofilm, suyun kalitesini bozar ve sağlık riski oluşturur.</p>
 <p>Katre, Turan Avyüzen tarafından Yalova'da kurulmuştur. Firma, Yalova ve çevresinde apartman, site, iş yeri, okul, otel ve fabrikalara su deposu temizliği, dezenfeksiyon, yalıtım ve ekipman bakımı hizmeti verir.</p>
 <p>Her uygulama, temizlikten teslime kadar aynı ekip tarafından yapılır. İş sonunda bina yönetimine yapılan işlemleri gösteren form ve fotoğraflar teslim edilir.</p></div>
-<div><div class="figure photo rv" style="margin-bottom:22px"><img src="assets/img/depolar.jpg" alt="Bina çatısındaki plastik su deposu" loading="lazy"></div><div class="panel rv"><h3>Firma bilgileri</h3><div class="rows">{info}</div></div></div>
+<div><div class="figure photo rv" style="margin-bottom:22px"><img src="assets/img/depolar.jpg" alt="Bina çatılarındaki plastik su depoları" loading="lazy"></div><div class="panel rv"><h3>Firma bilgileri</h3><div class="rows">{info}</div></div></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">İlkelerimiz</span><h2>Çalışma anlayışımız</h2></div><div class="values">{vhtml}</div></div></section>
 {belgeler_html()}
@@ -565,12 +565,12 @@ def build():
         ("key", "Erişim", "Depo odasının anahtarı hazırlanır ve depoya giden yol açık bırakılır."),
         ("bolt", "Elektrik ve su", "Depo yakınında kullanılabilecek bir elektrik prizi ve su musluğu belirlenir."),
         ("users", "Yetkili kişi", "Uygulama boyunca ulaşılabilecek bir yönetici veya görevli belirlenir.")])
-    proc = phero("Çalışma Süreci", "Her depo temizliği keşiften teslime kadar aynı adımlarla yapılır.", img="temizlik.jpg", crumbs=[("index.html", "Anasayfa"), ("", "Çalışma Süreci")]) + f'''
+    proc = phero("Çalışma Süreci", "Her depo temizliği keşiften teslime kadar aynı adımlarla yapılır.", img="yikama.jpg", crumbs=[("index.html", "Anasayfa"), ("", "Çalışma Süreci")]) + f'''
 <section><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Uygulama</span><h2>Adım adım depo temizliği</h2></div>
 <div class="why-list big">{dh}</div></div></section>
 <section class="why"><div class="wrap">
 <div class="rv"><span class="eyebrow">Hazırlık</span><h2>Uygulama öncesinde bina yönetiminden beklenenler</h2><div class="why-list">{prep}</div></div>
-<div class="figure photo rv"><img src="assets/img/ekip.jpg" alt="Koruyucu ekipmanlı uygulama personeli" loading="lazy"></div>
+<div class="figure photo rv"><img src="assets/img/ekip.jpg" alt="Su haznesinde temizlik yapan personel" loading="lazy"></div>
 </div></section>
 <div style="height:96px"></div>{cta()}'''
     page("calisma-sureci.html", "Çalışma Süreci | Katre Su Deposu Temizliği", "Su deposu temizliği keşif, tahliye, basınçlı yıkama, dezenfeksiyon ve teslim adımlarıyla yapılır.", "calisma-sureci.html", proc)
