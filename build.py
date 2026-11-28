@@ -312,7 +312,7 @@ def cta():
 
 def footer():
     svc = "".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
-    demo = ' Bu site bir tasarım demosudur.' if DEMO else ''
+    demo = ''
     bol = "".join(f'<li><a href="{b["slug"]}.html">{b["tam"]}</a></li>' for b in BOLGELER)
     return f'''<footer class="site"><div class="wrap"><div class="fcols">
 <div>{brand()}<p class="fabout">Katre, Yalova ve çevresinde konut, site ve işletmelere su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti verir.</p></div>
