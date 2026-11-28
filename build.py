@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Katre su deposu sitesi. python3 build.py ile docs/ altına üretir."""
-import json, os, shutil
+import json, os, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -57,6 +57,14 @@ LOGO = '''<svg viewBox="0 0 120 120" aria-hidden="true">
 def brand(dark=False):
     return f'<a href="index.html" class="brand" aria-label="Katre anasayfa">{LOGO}<span><b>KATRE</b><small>Su Deposu Temizliği</small></span></a>'
 
+# ---------- dalgalar ----------
+def waves(fill="#0a2347", fill2="#16417c"):
+    a = "M0 20 Q 90 0 180 20 " + "".join(f"T {360+180*i} 20 " for i in range(15)) + "V40 H0Z"
+    b = "M0 20 Q 120 40 240 20 " + "".join(f"T {480+240*i} 20 " for i in range(11)) + "V40 H0Z"
+    return (f'<svg class="wave" viewBox="0 0 2880 40" preserveAspectRatio="none"><path d="{a}" fill="{fill}"/></svg>'
+            f'<svg class="wave wave2" viewBox="0 0 2880 40" preserveAspectRatio="none"><path d="{b}" fill="{fill2}"/></svg>')
+WAVES = waves()
+
 # ---------- hero çizimi ----------
 HERO_ART = '''<svg viewBox="0 0 560 480" role="img" aria-label="Su deposu temizlik aşamalarını gösteren çizim">
 <defs>
@@ -110,7 +118,7 @@ SERVICES = [
     dict(slug="su-deposu-temizligi", img="temizlik.jpg", icon="tank", name="Su Deposu Temizliği",
          short="Depodaki tortu ve çamur alınır, iç yüzeyler basınçlı suyla yıkanır, dezenfekte edilir ve durulanır.",
          title="Su Deposu Temizliği Yalova",
-         desc="Apartman, site ve işletmeler için su deposu temizliği. Tortu alımı, basınçlı yıkama, dezenfeksiyon ve durulama tek ekip tarafından yapılır.",
+         desc="Apartman, site ve işletmelerde su deposu temizliği yapılır. Tortu alımı, basınçlı yıkama, dezenfeksiyon ve durulama tek ekip tarafından yapılır.",
          body="""
 <h2>Su deposu neden temizlenmeli?</h2>
 <p>Su deposunun dibinde zamanla tortu, çamur, pas ve biyofilm tabakası birikir. Bu tabaka bakteri ve yosun oluşumuna zemin hazırlar ve musluktan akan suyun kalitesini doğrudan etkiler.</p>
@@ -128,16 +136,16 @@ SERVICES = [
 <p>Suda renk, koku veya tat değişikliği fark edildiğinde ya da bölgede sel ve su baskını yaşandığında temizlik beklenmeden yapılmalıdır.</p>
 <h2>Hizmet verdiğimiz binalar</h2>
 <ul>
-<li><b>Apartman ve siteler</b> için yönetimle planlanan periyodik temizlik</li>
-<li><b>İş merkezleri ve plazalar</b> için mesai dışı uygulama</li>
-<li><b>Okul, yurt ve hastaneler</b> için kısa kesinti süreli çalışma</li>
-<li><b>Otel, restoran ve gıda işletmeleri</b> için denetime hazır kayıt</li>
-<li><b>Fabrika ve depolar</b> için büyük hacimli depo temizliği</li>
+<li><b>Apartman ve sitelerde</b> temizlik tarihi bina yönetimiyle birlikte planlanır.</li>
+<li><b>İş merkezleri ve plazalarda</b> uygulama mesai saatleri dışında yapılır.</li>
+<li><b>Okul, yurt ve hastanelerde</b> su kesintisi mümkün olan en kısa sürede tutulur.</li>
+<li><b>Otel, restoran ve gıda işletmelerine</b> denetimlerde kullanılabilecek işlem kaydı verilir.</li>
+<li><b>Fabrika ve depolarda</b> büyük hacimli depoların temizliği yapılır.</li>
 </ul>"""),
     dict(slug="su-deposu-dezenfeksiyonu", img="dezenfeksiyon.jpg", icon="spray", name="Dezenfeksiyon ve Hijyen",
          short="Ruhsatlı biyosidal ürünlerle depo yüzeyleri bakteri, mantar ve virüslere karşı ilaçlanır.",
          title="Su Deposu Dezenfeksiyonu Yalova",
-         desc="Su deposu dezenfeksiyonu ve hijyen uygulaması. Sağlık Bakanlığı ruhsatlı biyosidal ürünler ve klor ölçümü ile güvenli su.",
+         desc="Su deposu dezenfeksiyonunda Sağlık Bakanlığı ruhsatlı biyosidal ürünler kullanılır ve uygulama sonunda klor ölçümü yapılır.",
          body="""
 <h2>Dezenfeksiyon neden gerekli?</h2>
 <p>Temizlik depo yüzeyindeki kiri ve tortuyu alır. Ancak yüzeyde ve suda kalabilecek mikroorganizmaları tamamen yok etmez. Dezenfeksiyon, bakteri, mantar ve virüsleri etkisiz hale getirmek için uygulanır.</p>
@@ -153,7 +161,7 @@ SERVICES = [
     dict(slug="su-deposu-yalitimi", img="yalitim.jpg", icon="layers", name="Depo Yalıtımı",
          short="Çatlak ve sızıntılar onarılır, depo içme suyuyla temasa uygun malzemeyle kaplanır.",
          title="Su Deposu Yalıtımı Yalova",
-         desc="Beton su depolarında çatlak onarımı ve içme suyuna uygun yalıtım kaplaması. Sızıntıyı ve su kaybını önleyen uygulama.",
+         desc="Beton su depolarında çatlaklar onarılır ve içme suyuna uygun yalıtım kaplaması yapılır. Uygulama sızıntıyı ve su kaybını önler.",
          body="""
 <h2>Yalıtım ne işe yarar?</h2>
 <p>Beton depolarda zamanla çatlak, sızıntı ve yüzey aşınması oluşur. Bu durum hem su kaybına hem de pürüzlü yüzeylerde bakteri tutunmasına neden olur. Yalıtım uygulaması depo yüzeyini su geçirmez ve kolay temizlenebilir hale getirir.</p>
@@ -170,7 +178,7 @@ SERVICES = [
     dict(slug="onarim-ve-bakim", img="bakim.jpg", icon="wrench", name="Onarım ve Bakım",
          short="Şamandıra, vana, kapak ve conta gibi depo ekipmanları kontrol edilir ve yenilenir.",
          title="Su Deposu Onarım ve Bakım Yalova",
-         desc="Su deposu şamandıra, vana, kapak ve conta onarımı. Apartman ve işletmeler için periyodik bakım anlaşması.",
+         desc="Su deposu şamandıra, vana, kapak ve conta onarımı yapılır. Apartman ve işletmelerle yıllık bakım anlaşması imzalanır.",
          body="""
 <h2>Ekipman bakımı neden önemli?</h2>
 <p>Depo temizliği kadar depo ekipmanlarının düzgün çalışması da su kalitesi için önemlidir. Bozuk bir şamandıra suyun taşmasına, iyi kapanmayan bir kapak ise depoya toz ve haşere girmesine yol açar.</p>
@@ -232,32 +240,32 @@ BELGELER = [
 # Her ilçe için ayrı metin. Şablondan çoğaltılmış sayfa Google'da değer görmez.
 BOLGELER = [
     dict(ad="Merkez", tam="Yalova Merkez", ek="Yalova Merkez'de", slug="yalova-merkez-su-deposu-temizligi", img="yalova-merkez.jpg",
-         lead="Yalova Merkez'deki apartman, site ve iş yerlerinde su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti.",
+         lead="Yalova Merkez'deki apartman, site ve iş yerlerinde su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti verilir.",
          p=["Yalova Merkez'de apartman ve sitelerin büyük bölümünde çatı veya bodrum katında su deposu bulunur. Şebeke basıncının düştüğü saatlerde bina bu depodan beslenir. Depo düzenli temizlenmediğinde biriken tortu ve biyofilm binadaki tüm dairelerin suyunu etkiler.",
             "Katre, Yalova Merkez'deki apartman, site, iş yeri ve kamu binalarında su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti verir. Randevular bina yönetimiyle planlanır ve su kesintisi sakinlere önceden duyurulur."],
          yapi=["Apartman ve siteler", "İş hanları ve ofis binaları", "Okul ve yurtlar", "Restoran ve kafeler"]),
     dict(ad="Çınarcık", tam="Çınarcık", ek="Çınarcık'ta", slug="cinarcik-su-deposu-temizligi", img="yalova-kiyi.jpg",
-         lead="Çınarcık'taki yazlık siteler ve apartmanlar için sezon öncesi su deposu temizliği ve dezenfeksiyon.",
+         lead="Çınarcık'taki yazlık siteler ve apartmanlar için sezon öncesi su deposu temizliği ve dezenfeksiyon hizmeti verilir.",
          p=["Çınarcık'ta konutların önemli bir kısmı yazlık olarak kullanılır. Kış boyunca kullanılmayan depolarda su durgun kalır ve tortu, yosun ve bakteri oluşumu hızlanır. Bu nedenle yazlık sitelerde depo temizliğinin sezon açılmadan önce yapılması önerilir.",
             "Sezon öncesinde talep yoğunlaştığı için site yönetimlerinin randevuyu nisan ve mayıs aylarında planlaması önerilir. Katre, Çınarcık'taki yazlık site, apartman ve konaklama tesislerinde temizlik, dezenfeksiyon ve ekipman bakımı yapar."],
          yapi=["Yazlık siteler", "Apartmanlar", "Pansiyon ve oteller", "Restoranlar"]),
     dict(ad="Armutlu", tam="Armutlu", ek="Armutlu'da", slug="armutlu-su-deposu-temizligi", img="yalova-tepeler.jpg",
-         lead="Armutlu'daki yazlık konutlar, termal tesisler ve oteller için su deposu temizliği ve dezenfeksiyon.",
+         lead="Armutlu'daki yazlık konutlar, termal tesisler ve oteller için su deposu temizliği ve dezenfeksiyon hizmeti verilir.",
          p=["Armutlu'da yazlık konutlar ve termal tesisler bir arada bulunur. Yaz aylarında nüfusun artmasıyla depolardaki su tüketimi de artar. Kış aylarında ise birçok depo kullanılmadan bekler.",
             "Termal tesislerde ve otellerde depo hijyeni misafir sağlığı açısından ayrıca önem taşır. Katre, Armutlu'daki tesisler ve siteler için sezon planına uygun bir temizlik takvimi hazırlar."],
          yapi=["Termal tesisler ve oteller", "Yazlık siteler", "Pansiyonlar", "Apartmanlar"]),
     dict(ad="Termal", tam="Termal", ek="Termal'de", slug="termal-su-deposu-temizligi", img="yalova-sehir.jpg",
-         lead="Termal'deki otel, kaplıca ve konaklama tesisleri için su deposu temizliği ve dezenfeksiyon.",
+         lead="Termal'deki otel, kaplıca ve konaklama tesisleri için su deposu temizliği ve dezenfeksiyon hizmeti verilir.",
          p=["Termal ilçesi kaplıcaları ve otelleriyle bilinir. Otel ve konaklama tesislerinde su depoları yoğun kullanıldığı için tortu birikimi konutlara göre daha hızlı olur.",
             "Konaklama tesislerinde depo temizliği misafir yoğunluğunun düşük olduğu saatlerde planlanır. İş sonunda düzenlenen işlem formu, tesisin denetimlerde kullanabileceği bir kayıt oluşturur."],
          yapi=["Oteller ve kaplıca tesisleri", "Pansiyonlar", "Restoranlar", "Konutlar"]),
     dict(ad="Altınova", tam="Altınova", ek="Altınova'da", slug="altinova-su-deposu-temizligi", img="altinova.jpg",
-         lead="Altınova'daki konutlar, tersaneler ve sanayi tesisleri için su deposu temizliği ve dezenfeksiyon.",
+         lead="Altınova'daki konutlar, tersaneler ve sanayi tesisleri için su deposu temizliği ve dezenfeksiyon hizmeti verilir.",
          p=["Altınova'da konutların yanı sıra tersaneler ve sanayi tesisleri yer alır. Fabrika ve tesislerdeki büyük hacimli depolar personelin içme ve kullanma suyunu karşıladığı için düzenli bakım ister.",
             "Katre, Altınova'da konut ve sitelerin yanında sanayi tesislerinin depolarında da temizlik ve dezenfeksiyon yapar. Büyük hacimli depolarda çalışma, üretimi aksatmayacak şekilde planlanır."],
          yapi=["Tersane ve sanayi tesisleri", "Fabrika ve depolar", "Apartman ve siteler", "İş yerleri"]),
     dict(ad="Çiftlikköy", tam="Çiftlikköy", ek="Çiftlikköy'de", slug="ciftlikkoy-su-deposu-temizligi", img="yalova-gunbatimi.jpg",
-         lead="Çiftlikköy'deki yeni ve mevcut apartman ve sitelerde su deposu temizliği ve dezenfeksiyon.",
+         lead="Çiftlikköy'deki yeni ve mevcut apartman ve sitelerde su deposu temizliği ve dezenfeksiyon hizmeti verilir.",
          p=["Çiftlikköy, Yalova merkezine komşu ve yeni konut projelerinin arttığı bir ilçedir. Yeni binalarda depo temizliği sık ihmal edilir. Oysa inşaat sonrasında depoda kalan toz, harç ve inşaat artıkları ilk temizlik yapılmadan suya karışır.",
             "Yeni teslim edilen sitelerde depo kullanıma açılmadan önce temizlenmeli ve dezenfekte edilmelidir. Katre, Çiftlikköy'deki apartman ve sitelerde ilk temizlik ve periyodik bakım hizmeti verir."],
          yapi=["Yeni teslim edilen siteler", "Apartmanlar", "Okul ve kurumlar", "İş yerleri"]),
@@ -279,7 +287,7 @@ def head(title, desc, path):
 <meta name="theme-color" content="#0a2347">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head><body>'''
 
@@ -298,7 +306,7 @@ def header(active):
 
 def cta():
     return f'''<section class="cta"><div class="wrap"><div class="box rv">
-<div><h2>Deponuz için teklif alın</h2><p>Depo hacmini ve ilçenizi iletin, size aynı gün içinde dönüş yapalım.</p></div>
+<div><h2>Deponuz için teklif alın</h2><p>Depo hacmi ve ilçe bilgisini ilettiğinizde aynı gün içinde dönüş yapılır.</p></div>
 <div class="actions"><a class="btn btn-white" href="tel:{TEL}">{ic("phone")}Hemen arayın</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp ile yazın</a></div>
 </div></div></section>'''
 
@@ -324,11 +332,12 @@ def footer():
 
 def page(path, title, desc, active, body, extra_head=""):
     html = head(title, desc, path).replace("</head>", extra_head + "</head>") + header(active) + "<main>" + body + "</main>" + footer()
+    html = re.sub(r'<span class="eyebrow">.*?</span>', '', html)
     (DIST / path).write_text(html, encoding="utf-8")
 
 def phero(title, lead, crumbs, img="depolar.jpg"):
     c = ' / '.join([f'<a href="{h}">{t}</a>' for h, t in crumbs[:-1]] + [crumbs[-1][1]])
-    return f'<section class="phero"><div class="phbg" style="background-image:url(assets/img/{img})"></div><div class="wrap"><div class="crumbs">{c}</div><h1>{title}</h1><p>{lead}</p></div></section>'
+    return f'<section class="pband" style="background-image:url(assets/img/{img})"><div class="wrap"><div class="tbox"><h1>{title}</h1><div class="crumbs">{c}</div></div></div></section><div class="wrap plead"><p>{lead}</p></div>'
 
 def belgeler_html():
     kart = []
@@ -354,9 +363,9 @@ def yorumlar_html():
     ref = "".join((f'<div class="ref rv"><img src="assets/img/{r["logo"]}" alt="{r["ad"]}"></div>' if r.get("logo") else f'<div class="ref rv"><span>{r["ad"]}</span></div>') for r in REFERANSLAR)
     out = '<section class="testi"><div class="wrap">'
     if YORUMLAR:
-        out += f'<div class="sec-head center rv"><span class="eyebrow">Müşteri Yorumları</span><h2>Müşterilerimiz ne diyor?</h2></div><div class="quotes">{yor}</div>'
+        out += sh("Müşteri Yorumları") + f'<div class="quotes">{yor}</div>'
     if REFERANSLAR:
-        out += f'<div class="refs-head rv">Hizmet verdiğimiz kurum ve siteler</div><div class="refs">{ref}</div>'
+        out += '<div class="refs-head rv">Referanslarımız</div>' + f'<div class="refs">{ref}</div>'
     return out + '</div></section>'
 
 def svc_cards():
@@ -369,15 +378,44 @@ def svc_cards():
 def steps_html():
     return '<div class="steps rv">' + "".join(f'<div class="step rv"><div class="ic">{ic(i)}</div><h4>{t}</h4><p>{d}</p></div>' for i, t, d in STEPS) + '</div>'
 
+KISA = {"su-deposu-temizligi": "Tortu alımı, basınçlı yıkama ve durulama",
+        "su-deposu-dezenfeksiyonu": "Ruhsatlı biyosidal ürünlerle ilaçlama",
+        "su-deposu-yalitimi": "Çatlak onarımı ve yalıtım kaplaması",
+        "onarim-ve-bakim": "Şamandıra, vana ve kapak bakımı"}
+
+def tlist(items):
+    """Referans sitedeki gibi küçük yuvarlak resimli, oklu liste. items: (href, img, ad, alt)"""
+    return '<div class="tlist">' + "".join(
+        f'<a class="ti rv" href="{h}"><img src="assets/img/{im}" alt="" loading="lazy"><span><b>{ad}</b><small>{alt}</small></span><i>{ic("arrow")}</i></a>'
+        for h, im, ad, alt in items) + '</div>'
+
+def sh(t, sub=""):
+    """Ortalanmış, büyük harfli bölüm başlığı."""
+    return f'<div class="shc rv"><h2>{t}</h2>' + (f'<p>{sub}</p>' if sub else '') + '</div>'
+
+def quickform(fid="teklif"):
+    o = "".join(f"<option>{x}</option>" for x in ILCELER)
+    hz = "".join(f"<option>{x['name']}</option>" for x in SERVICES)
+    return f'''<form class="qform" id="{fid}"><div class="qh">{ic("doc")}<b>Teklif İstek Formu</b></div>
+<input name="ad" placeholder="Ad Soyad" required autocomplete="name"><input name="tel" type="tel" placeholder="Telefon" required autocomplete="tel">
+<select name="ilce" required><option value="">İlçe seçiniz</option>{o}<option>Yalova dışı</option></select>
+<select name="hizmet">{hz}</select>
+<textarea name="mesaj" placeholder="Depo hacmi, depo türü veya uygun gün"></textarea>
+<label class="kvkk"><input type="checkbox" required> Kişisel verilerimin teklif için işlenmesini kabul ediyorum.</label>
+<button class="btn btn-wa" type="submit">{WA_ICON}WhatsApp ile Gönder</button></form>'''
+
+def wabar():
+    return f'''<a class="wabar rv" href="{WA}" target="_blank" rel="noopener"><span class="wi">{WA_ICON}</span><span><b>WhatsApp Destek Hattı</b><small>WhatsApp üzerinden yazarak depo temizliği hakkında bilgi alabilirsiniz</small></span><em>Yazın {ic("arrow")}</em></a>'''
+
 def faq_html():
     return '<div class="faq">' + "".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ) + '</div>'
 
 def aside(active=None, bolge=None):
     blinks = "".join(f'<a href="{b["slug"]}.html"{" class=on" if b["slug"]==bolge else ""}>{b["tam"]}{ic("arrow")}</a>' for b in BOLGELER)
     links = "".join(f'<a href="{s["slug"]}.html"{" class=on" if s["slug"]==active else ""}>{s["name"]}{ic("arrow")}</a>' for s in SERVICES)
-    return f'''<aside class="aside"><div class="card"><h4>Hizmetlerimiz</h4><div class="links">{links}</div></div>
+    return f'''<aside class="aside"><a class="obtn" href="iletisim.html#teklif">{ic("doc")}<span><small>Online</small><b>Teklif Formu</b></span></a><div class="card"><h4>Hizmetlerimiz</h4><div class="links">{links}</div></div>
 <div class="card"><h4>Hizmet bölgeleri</h4><div class="links">{blinks}</div></div>
-<div class="card dark"><h4>Teklif alın</h4><p>Depo hacmini ve ilçenizi iletin, size aynı gün içinde dönüş yapalım.</p>
+<div class="card dark"><h4>Teklif alın</h4><p>Depo hacmi ve ilçe bilgisini ilettiğinizde aynı gün içinde dönüş yapılır.</p>
 <a class="btn btn-primary" href="tel:{TEL}">{ic("phone")}Hemen arayın</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div></aside>'''
 
 # ---------- sayfalar ----------
@@ -410,52 +448,54 @@ def build():
     chips = "".join(f'<a class="dist rv" href="{b["slug"]}.html">{ic("pin")}<b>{b["ad"]}</b></a>' for b in BOLGELER)
 
     home = f'''
-<section class="hero"><div class="wrap">
-<div class="hero-txt"><div class="big">KATRE</div>
-<h1>Su Deposu Temizliği<br>ve Yalıtımı</h1>
-<p class="lead">Yalova ve çevresinde apartman, site ve işletmelerin su depolarını temizliyor, dezenfekte ediyor ve yalıtıyoruz.</p>
-<div class="actions"><a class="btn btn-primary" href="iletisim.html#teklif">Hemen Teklif Al {ic("arrow")}</a><a class="btn btn-ghost" href="hizmetlerimiz.html">Hizmetlerimizi İnceleyin</a></div></div>
-<div class="hero-photo"><div class="frame"><img src="assets/img/hero.jpg" alt="Koruyucu kıyafetli personel dezenfeksiyon uygulaması yapıyor"></div>
-<div class="badge b1">{ic("shield")}<span><b>Ruhsatlı ürünler</b><small>Sağlık Bakanlığı ruhsatlı biyosidal</small></span></div>
-<div class="badge b2">{ic("calendar")}<span><b>Aynı gün teslim</b><small>Ortalama apartman deposu</small></span></div>
-<div class="badge b3"><span class="dot"></span><span><b>Yalova ve çevresi</b><small>Randevu için arayın</small></span></div></div>
+<section class="hero" aria-label="Katre su deposu temizliği">
+<div class="stage" aria-hidden="true"><div class="word dry">KATRE</div></div>
+<div class="water" aria-hidden="true">{WAVES}
+<span class="bub" style="left:12%"></span><span class="bub" style="left:31%;animation-delay:2s;width:7px;height:7px"></span><span class="bub" style="left:58%;animation-delay:4s"></span><span class="bub" style="left:76%;animation-delay:5.5s;width:6px;height:6px"></span><span class="bub" style="left:88%;animation-delay:1s;width:14px;height:14px"></span></div>
+<div class="stage wetstage" aria-hidden="true"><div class="word wet">KATRE</div></div>
+<div class="sub"><div class="wrap">
+<div><h1>Su deposu temizliği ve yalıtımı</h1><p>Yalova ve çevresinde apartman, site ve işletmelerin su depolarını temizliyor, dezenfekte ediyor ve yalıtıyoruz.</p></div>
+<div class="act"><a class="btn btn-primary" href="iletisim.html#teklif">Teklif Alın {ic("arrow")}</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div>
+</div></div>
+</section>
+
+<section class="infobar"><div class="wrap">
+<a href="tel:{TEL}">{ic("phone")}<span><small>Hızlı başvuru</small><b>Hemen arayın</b></span></a>
+<div>{ic("clock")}<span><small>Çalışma saatleri</small><b>7/24 destek hattı</b></span></div>
+<div>{ic("pin")}<span><small>Hizmet bölgesi</small><b>Yalova ve çevresi</b></span></div>
+<a class="qbtn" href="iletisim.html#teklif">{ic("doc")}Hızlı Teklif Formu</a>
 </div></section>
 
-<section><div class="wrap">
-<div class="sec-head rv"><span class="eyebrow">Hizmetlerimiz</span><h2>Su deposu için gereken tüm işlemler</h2><p>Temizlik, dezenfeksiyon, yalıtım ve ekipman bakımı aynı ekip tarafından yapılır.</p></div>
-{svc_cards()}</div></section>
-
-<section class="split"><div class="wrap">
-<div class="split-img rv"><img src="assets/img/kirli-su.jpg" alt="Musluktan akan bulanık ve kahverengi su" loading="lazy"><span class="cap">Temizlenmeyen depodan gelen su</span></div>
-<div class="rv"><span class="eyebrow">Neden önemli?</span><h2>Musluktan akan su, deponuz kadar temizdir</h2>
-<p>Şebeke suyu binaya temiz gelse bile musluğa ulaşmadan önce depoda bekler. Temizlenmeyen depolarda biriken tortu, pas ve biyofilm suyun rengini, kokusunu ve tadını bozar.</p>
-<h4 style="margin-top:26px">Aşağıdaki belirtiler deponun temizlenmesi gerektiğini gösterir</h4>
-<ul class="signs"><li>Suda bulanıklık veya renk değişimi</li><li>Sudan gelen yosun ya da küf kokusu</li><li>Musluk süzgeçlerinde tortu birikmesi</li><li>Son temizliğin üzerinden 6 aydan fazla zaman geçmesi</li></ul>
-<a class="btn btn-navy" style="margin-top:28px" href="su-deposu-temizligi.html">Su deposu temizliği {ic("arrow")}</a></div>
+<section class="sec"><div class="wrap">
+{sh("Hizmetlerimiz", "Su deposu temizliği, dezenfeksiyon, yalıtım ve ekipman bakımı hizmetlerini aynı ekiple sunuyoruz.")}
+<div class="three">
+{tlist([(s["slug"]+".html", s["img"], s["name"], KISA[s["slug"]]) for s in SERVICES[:2]])}
+<a class="mid rv" href="su-deposu-temizligi.html"><img src="assets/img/temizlik.jpg" alt="Basınçlı suyla depo duvarı yıkama" loading="lazy"><span>Su Deposu Temizliği</span></a>
+{tlist([(s["slug"]+".html", s["img"], s["name"], KISA[s["slug"]]) for s in SERVICES[2:]])}
+</div>
+{wabar()}
 </div></section>
 
-<section class="why"><div class="wrap">
-<div class="rv"><span class="eyebrow">Neden Katre?</span><h2>Temiz depo, kayıt altında bir iş</h2><div class="why-list">{why}</div></div>
-<div class="panel rv"><h3>Temizlik takvimi</h3><p>Su depolarının yılda en az iki kez temizlenmesi önerilir. Aşağıdaki durumlarda bu süre beklenmemelidir.</p><div class="rows">{rows}</div><p class="note">Depo temizliği ile ilgili sorularınız için 7/24 destek hattımızı arayabilirsiniz.</p></div>
-</div></section>
+<section class="sec grey"><div class="wrap">
+<div class="three faqrow">
+<div class="rv"><h3 class="bt">Sık Sorulan Sorular</h3>{faq_html()}</div>
+<div class="midimg rv"><img src="assets/img/kirli-su.jpg" alt="Temizlenmemiş depodan gelen bulanık su" loading="lazy"><p>Temizlenmeyen depolarda biriken tortu ve biyofilm suyun rengini, kokusunu ve tadını bozar. Su depolarının yılda en az iki kez temizlenmesi önerilir.</p></div>
+<div class="rv">{quickform()}</div>
+</div></div></section>
 
-<section><div class="wrap">
-<div class="sec-head center rv"><span class="eyebrow">Çalışma Süreci</span><h2>Depo temizliği nasıl yapılır?</h2><p>Her uygulama aynı adımlarla ve aynı özenle yapılır.</p></div>
-{steps_html()}</div></section>
-
-<section class="areas" id="bolgeler"><div class="abg" style="background-image:url(assets/img/yalova-gunbatimi.jpg)"></div><div class="wrap">
-<div class="rv"><span class="eyebrow">Hizmet Bölgeleri</span><h2>Yalova ve çevresinde hizmet</h2><p>Yalova'nın tüm ilçelerinde konut, site ve işletmelere hizmet veriyoruz. Randevu için bizi arayabilir veya WhatsApp üzerinden yazabilirsiniz.</p>
-<div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="tel:{TEL}">{ic("phone")}Hemen arayın</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div></div>
-<div><div class="districts">{chips}</div><p class="dnote rv">Bursa ve Kocaeli'nin Yalova'ya yakın ilçelerine de hizmet verilir.</p></div>
-</div></section>
+<section class="sec" id="bolgeler"><div class="wrap">
+{sh("Yalova Su Deposu Temizliği", "Yalova'nın tüm ilçelerinde apartman, site ve işletmelere hizmet veriyoruz.")}
+<div class="three">
+{tlist([(x["slug"]+".html", x["img"], x["tam"]+" Su Deposu Temizliği", "Detaylı bilgi") for x in BOLGELER[:3]])}
+<div class="mid rv"><img src="assets/img/yalova-merkez.jpg" alt="Yalova" loading="lazy"><span>Yalova ve çevresi</span></div>
+{tlist([(x["slug"]+".html", x["img"], x["tam"]+" Su Deposu Temizliği", "Detaylı bilgi") for x in BOLGELER[3:]])}
+</div></div></section>
 
 {yorumlar_html()}
-<section id="sss"><div class="wrap">
-<div class="sec-head center rv"><span class="eyebrow">SSS</span><h2>Sıkça sorulan sorular</h2></div>
-{faq_html()}</div></section>
-{cta()}'''
+
+<section class="map"><iframe title="Yalova haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Yalova&z=10&output=embed"></iframe></section>'''
     page("index.html", "Katre | Su Deposu Temizliği ve Yalıtımı Yalova",
-         "Yalova'da su deposu temizliği, dezenfeksiyonu ve yalıtımı. Apartman, site ve işletmeler için aynı gün hizmet. Teklif için arayın.",
+         "Yalova'da su deposu temizliği, dezenfeksiyonu ve yalıtımı. Apartman, site ve işletmelere aynı gün hizmet verilir.",
          "index.html", home, ld_tag)
 
     # hakkımızda
@@ -468,9 +508,9 @@ def build():
     about = phero("Hakkımızda", "Katre, Yalova'da su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti veren bir firmadır.", [("index.html", "Anasayfa"), ("", "Hakkımızda")]) + f'''
 <section><div class="wrap about-grid">
 <div class="prose rv"><span class="eyebrow">Kurumsal</span>
-<h2>Temiz su, temiz depoyla başlar</h2>
+<h2>Katre hakkında</h2>
 <p>Binalara gelen şebeke suyu temiz olsa bile su, musluğa ulaşmadan önce depoda bekler. Bakımı yapılmayan depolarda biriken tortu ve biyofilm, suyun kalitesini bozar ve sağlık riski oluşturur.</p>
-<p>Katre, Turan Avyüzen tarafından bu sorunu çözmek amacıyla kurulmuştur. Firma, Yalova ve çevresinde apartman, site, iş yeri, okul, otel ve fabrikalara su deposu temizliği, dezenfeksiyon, yalıtım ve ekipman bakımı hizmeti verir.</p>
+<p>Katre, Turan Avyüzen tarafından Yalova'da kurulmuştur. Firma, Yalova ve çevresinde apartman, site, iş yeri, okul, otel ve fabrikalara su deposu temizliği, dezenfeksiyon, yalıtım ve ekipman bakımı hizmeti verir.</p>
 <p>Her uygulama, temizlikten teslime kadar aynı ekip tarafından yapılır. İş sonunda bina yönetimine yapılan işlemleri gösteren form ve fotoğraflar teslim edilir.</p></div>
 <div><div class="figure photo rv" style="margin-bottom:22px"><img src="assets/img/depolar.jpg" alt="Bina çatısındaki plastik su deposu" loading="lazy"></div><div class="panel rv"><h3>Firma bilgileri</h3><div class="rows">{info}</div></div></div>
 </div></section>
@@ -483,9 +523,9 @@ def build():
     svc = phero("Hizmetlerimiz", "Su deposunun temizliğinden ekipman bakımına kadar tüm işlemler tek ekip tarafından yapılır.", img="dezenfeksiyon.jpg", crumbs=[("index.html", "Anasayfa"), ("", "Hizmetlerimiz")]) + f'''
 <section><div class="wrap">{svc_cards()}</div></section>
 <section class="why"><div class="wrap" style="display:block">
-<div class="sec-head center rv"><span class="eyebrow">Çalışma Süreci</span><h2>Depo temizliği nasıl yapılır?</h2></div>{steps_html()}</div></section>
+<div class="sec-head center rv"><span class="eyebrow">Çalışma Süreci</span><h2>Çalışma süreci</h2></div>{steps_html()}</div></section>
 <div style="height:96px"></div>{cta()}'''
-    page("hizmetlerimiz.html", "Hizmetlerimiz | Katre Su Deposu Temizliği", "Su deposu temizliği, dezenfeksiyon, depo yalıtımı, onarım ve bakım hizmetleri. Yalova ve çevresi.", "hizmetlerimiz.html", svc)
+    page("hizmetlerimiz.html", "Hizmetlerimiz | Katre Su Deposu Temizliği", "Yalova ve çevresinde su deposu temizliği, dezenfeksiyon, depo yalıtımı, onarım ve bakım hizmeti verilir.", "hizmetlerimiz.html", svc)
 
     for s in SERVICES:
         body = phero(s["name"], s["short"], img=s["img"], crumbs= [("index.html", "Anasayfa"), ("hizmetlerimiz.html", "Hizmetlerimiz"), ("", s["name"])]) + f'''
@@ -497,7 +537,7 @@ def build():
     # ilçe sayfaları
     for b in BOLGELER:
         yapi = "".join(f"<li>{y}</li>" for y in b["yapi"])
-        hz = "".join(f'<li><a href="{s["slug"]}.html"><b>{s["name"]}</b></a> {s["short"][0].lower() + s["short"][1:]}</li>' for s in SERVICES)
+        hz = "".join(f'<li><a href="{s["slug"]}.html"><b>{s["name"]}</b></a></li>' for s in SERVICES)
         body = phero(f'{b["tam"]} Su Deposu Temizliği', b["lead"], img=b["img"], crumbs=[("index.html", "Anasayfa"), ("index.html#bolgeler", "Hizmet Bölgeleri"), ("", b["tam"])]) + f'''
 <section><div class="wrap cols"><article class="prose">
 <div class="figure photo rv"><img src="assets/img/{b["img"]}" alt="{'Tersanede basınçlı suyla yıkama' if b['ad']=='Altınova' else 'Yalova manzarası'}"></div>
@@ -507,9 +547,9 @@ def build():
 <h2>Uygulanan hizmetler</h2><ul>{hz}</ul>
 <p>Su depolarının yılda en az iki kez temizlenmesi önerilir. {b["ek"]} randevu almak için bizi arayabilir veya WhatsApp üzerinden yazabilirsiniz.</p>
 </article>{aside(bolge=b["slug"])}</div></section>
-<section class="why"><div class="wrap" style="display:block"><div class="sec-head center rv"><span class="eyebrow">Çalışma Süreci</span><h2>Depo temizliği nasıl yapılır?</h2></div>{steps_html()}</div></section>
+<section class="why"><div class="wrap" style="display:block"><div class="sec-head center rv"><span class="eyebrow">Çalışma Süreci</span><h2>Çalışma süreci</h2></div>{steps_html()}</div></section>
 <div style="height:96px"></div>{cta()}'''
-        page(b["slug"] + ".html", f'{b["tam"]} Su Deposu Temizliği | Katre', b["lead"] + " Teklif için arayın.", "", body)
+        page(b["slug"] + ".html", f'{b["tam"]} Su Deposu Temizliği | Katre', b["lead"], "", body)
 
     # çalışma süreci
     det = [
@@ -519,7 +559,7 @@ def build():
         ("spray", "Dezenfeksiyon", "İç yüzeylere Sağlık Bakanlığı ruhsatlı biyosidal ürünler uygulanır. Ürünün etkili olması için gereken temas süresi beklenir."),
         ("check", "Durulama ve teslim", "Depo temiz suyla durulanır ve sudaki klor seviyesi ölçülür. Depo kullanıma açılır, işlem formu ve fotoğraflar bina yönetimine teslim edilir."),
     ]
-    dh = "".join(f'<div class="why-item rv" style="padding:26px;border:1px solid var(--line);border-radius:16px"><span class="ck" style="width:52px;height:52px;border-radius:14px;background:var(--blue-50);color:var(--navy-700)">{ic(i)}</span><div><b style="font-size:1.15rem">{t}</b><p style="margin-top:6px">{d}</p></div></div>' for i, t, d in det)
+    dh = "".join(f'<div class="why-item rv"><span class="ck">{ic(i)}</span><div><b style="font-size:1.15rem">{t}</b><p style="margin-top:6px">{d}</p></div></div>' for i, t, d in det)
     prep = "".join(f'<div class="why-item"><span class="ck">{ic(i)}</span><div><b>{t}</b><p>{d}</p></div></div>' for i, t, d in [
         ("bell", "Sakinlere duyuru", "Su kesintisinin tarih ve saati bina sakinlerine önceden duyurulur."),
         ("key", "Erişim", "Depo odasının anahtarı hazırlanır ve depoya giden yol açık bırakılır."),
@@ -527,13 +567,13 @@ def build():
         ("users", "Yetkili kişi", "Uygulama boyunca ulaşılabilecek bir yönetici veya görevli belirlenir.")])
     proc = phero("Çalışma Süreci", "Her depo temizliği keşiften teslime kadar aynı adımlarla yapılır.", img="temizlik.jpg", crumbs=[("index.html", "Anasayfa"), ("", "Çalışma Süreci")]) + f'''
 <section><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Uygulama</span><h2>Adım adım depo temizliği</h2></div>
-<div style="display:grid;gap:16px">{dh}</div></div></section>
+<div class="why-list big">{dh}</div></div></section>
 <section class="why"><div class="wrap">
 <div class="rv"><span class="eyebrow">Hazırlık</span><h2>Uygulama öncesinde bina yönetiminden beklenenler</h2><div class="why-list">{prep}</div></div>
 <div class="figure photo rv"><img src="assets/img/ekip.jpg" alt="Koruyucu ekipmanlı uygulama personeli" loading="lazy"></div>
 </div></section>
 <div style="height:96px"></div>{cta()}'''
-    page("calisma-sureci.html", "Çalışma Süreci | Katre Su Deposu Temizliği", "Su deposu temizliği nasıl yapılır? Keşif, tahliye, basınçlı yıkama, dezenfeksiyon ve teslim adımları.", "calisma-sureci.html", proc)
+    page("calisma-sureci.html", "Çalışma Süreci | Katre Su Deposu Temizliği", "Su deposu temizliği keşif, tahliye, basınçlı yıkama, dezenfeksiyon ve teslim adımlarıyla yapılır.", "calisma-sureci.html", proc)
 
     # iletişim
     opts = lambda xs: "".join(f"<option>{x}</option>" for x in xs)
@@ -560,7 +600,7 @@ def build():
 <div class="full"><button class="btn btn-wa" type="submit">{WA_ICON}WhatsApp ile gönder</button></div>
 </div></form>
 </div></section>'''
-    page("iletisim.html", "İletişim | Katre Su Deposu Temizliği", "Su deposu temizliği teklifi için Katre ile iletişime geçin. Telefon, WhatsApp ve e-posta.", "iletisim.html", contact)
+    page("iletisim.html", "İletişim | Katre Su Deposu Temizliği", "Su deposu temizliği teklifi için telefon, WhatsApp veya e-posta ile Katre'ye ulaşabilirsiniz.", "iletisim.html", contact)
 
     pages = ["", "hakkimizda.html", "hizmetlerimiz.html", "calisma-sureci.html", "iletisim.html"] + [s["slug"] + ".html" for s in SERVICES] + [b["slug"] + ".html" for b in BOLGELER]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages) + "</urlset>", encoding="utf-8")

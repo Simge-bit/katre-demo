@@ -455,3 +455,248 @@ header.site.scrolled{box-shadow:0 10px 30px -18px rgba(10,35,71,.35)}
 .areas .abg{position:absolute;inset:0;background-size:cover;background-position:center 60%;opacity:.2}
 .areas::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy-950) 30%,rgba(7,26,54,.6))}
 .areas .wrap{position:relative;z-index:2}
+
+/* ===== su seviyesi tasarımı ===== */
+.wave{position:absolute;left:0;top:0;width:200%;height:40px;animation:mv 9s linear infinite;pointer-events:none}
+.wave2{animation-duration:14s;opacity:.55}
+@keyframes mv{to{transform:translateX(-50%)}}
+
+.hero{--fs:clamp(96px,23vw,330px);--t:56px;position:relative;background:linear-gradient(#f4f9fd,#e3f0fa);color:var(--ink);padding:0;overflow:hidden}
+.hero::before{display:none}
+.hero .stage{position:relative;height:calc(var(--t) + var(--fs) * .98);z-index:1}
+.hero .wetstage{position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none}
+.hero .word{position:absolute;left:0;right:0;top:var(--t);text-align:center;font-family:var(--head);font-weight:900;font-size:var(--fs);line-height:1;letter-spacing:-.02em;white-space:nowrap;user-select:none}
+.hero .word.dry{color:var(--navy-900);clip-path:inset(0 0 calc(var(--fs) * .53) 0)}
+.hero .word.wet{color:var(--blue-400);clip-path:inset(calc(var(--fs) * .47) 0 0 0)}
+.hero .water{position:absolute;left:0;right:0;bottom:0;top:calc(var(--t) + var(--fs) * .47);background:var(--navy-900);z-index:2}
+.hero .water .wave{top:-38px}
+.hero .water .wave2{top:-30px}
+.hero .bub{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(124,198,242,.6);animation:bubup 7s linear infinite}
+@keyframes bubup{to{transform:translateY(-480px);opacity:0}}
+.hero .sub{position:relative;z-index:4;padding:30px 0 100px;color:#fff}
+.hero .sub .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}
+.hero .sub h1{color:#fff;text-transform:none;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;margin:0;line-height:1.2}
+.hero .sub p{color:#bcd0e8;font-size:1.08rem;margin-top:14px;max-width:540px}
+.hero .sub .act{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.hero .word,.hero .sub{opacity:0;animation:up 1s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .sub{animation-delay:.45s}
+
+/* hizmet kartları: lacivert alan su gibi yükselir */
+.svc-grid{counter-reset:s}
+.svc{position:relative;display:block;height:430px;border-radius:20px;overflow:hidden;padding:0;border:0;background:var(--navy-900);color:#fff}
+.svc .ph{position:absolute;inset:0;aspect-ratio:auto}
+.svc .ph img{width:100%;height:100%;object-fit:cover}
+.svc::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--navy-900);transition:height .65s cubic-bezier(.2,.7,.2,1);z-index:1}
+.svc:hover::before{height:100%}
+.svc .sb{position:absolute;left:0;right:0;bottom:0;padding:26px 24px;z-index:2;display:block}
+.svc .sb::before{counter-increment:s;content:"0" counter(s);display:block;font-family:var(--head);font-weight:700;font-size:.8rem;color:var(--blue-400);margin-bottom:10px}
+.svc .ic{display:none}
+.svc h3,.svc.main h3{color:#fff;font-size:1.3rem}
+.svc p,.svc.main p{color:#bcd0e8;font-size:.92rem}
+.svc .more,.svc.main .more{color:var(--blue-400)}
+.svc:hover,.svc.rv.in:hover{transform:none;box-shadow:none}
+
+/* iç sayfa başlığının altındaki dalga */
+.phero{padding-bottom:110px}
+.pwave{position:absolute;left:0;right:0;bottom:-2px;height:40px;overflow:hidden;z-index:3}
+.pwave .wave2{top:6px}
+
+@media (max-width:900px){
+  .hero{--t:40px}
+  .hero .sub .wrap{grid-template-columns:1fr;gap:24px}
+  .hero .sub .act{justify-content:flex-start}
+  .svc{height:380px}
+}
+.wave{max-width:none}
+.svc::before{height:57%}
+@media (max-width:600px){
+  .hero .water .wave{height:22px;top:-20px}
+  .hero .water .wave2{top:-15px}
+  .hero{--t:34px}
+  .hero .sub{padding-bottom:60px}
+  .pwave{height:26px}.pwave .wave{height:26px}
+}
+
+/* ===== sadeleştirme: şablon görünümünü kaldır ===== */
+.btn::after,.wa-float::before{display:none}
+.rv{transform:translateY(12px)}
+input,select,textarea,.form,.aside .card,.cinfo a,.cinfo div.it,.dist,.doc,.quote,.panel,.cta .box{border-radius:4px}
+.form{box-shadow:none}
+.svc{border-radius:12px}
+.figure.photo,.split-img{border-radius:12px}
+.split-img .cap{border-radius:3px}
+
+/* listeler: tik dairesi yerine kısa çizgi ve ayırıcılar */
+.prose ul{gap:0;border-top:1px solid var(--line)}
+.prose li{padding:13px 0 13px 30px;border-bottom:1px solid var(--line)}
+.prose li::before{width:14px;height:2px;top:25px;border-radius:0;background:var(--blue-500)}
+
+/* numaralı satırlar */
+.why-list{gap:0;border-top:1px solid #cddbe8;counter-reset:w}
+.why-list.big{margin-top:0}
+.why-item{padding:20px 0;border-bottom:1px solid #cddbe8;gap:20px}
+.why-item .ck{display:none}
+.why-item::before{counter-increment:w;content:"0" counter(w);font-family:var(--head);font-weight:800;font-size:.85rem;color:var(--blue-500);min-width:30px;padding-top:3px}
+.why-list.big .why-item{padding:28px 0}
+.why-list.big .why-item::before{font-size:1.6rem;min-width:60px;padding-top:0}
+
+/* takvim paneli: düz tablo */
+.panel .row{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.12);border-radius:0;padding:14px 0}
+.panel .rows{gap:0;border-top:1px solid rgba(255,255,255,.12)}
+
+/* çalışma adımları: daire ikon ve kesikli çizgi yerine numara */
+.steps{counter-reset:st;border-top:2px solid var(--navy-900);gap:0}
+.steps::before{display:none}
+.step{text-align:left;padding:26px 24px 0 0}
+.step .ic{display:none}
+.step::before{counter-increment:st;content:"0" counter(st);display:block;font-family:var(--head);font-weight:800;font-size:2.1rem;color:var(--blue-500);line-height:1;margin-bottom:16px}
+.center + .steps,.sec-head.center{text-align:left;margin-left:0}
+
+/* değerler ve belgeler */
+.value{border:0;border-top:2px solid var(--navy-900);padding:24px 0 0;counter-increment:v}
+.values{counter-reset:v}
+.value .ic{display:none}
+.value::before{content:"0" counter(v);display:block;font-family:var(--head);font-weight:800;color:var(--blue-500);margin-bottom:12px}
+.doc::before{display:none}
+.doc:hover,.dist:hover{transform:none;box-shadow:none}
+.doc .ic{background:none;color:var(--blue-500);width:auto;height:auto;display:block;margin-bottom:14px}
+
+/* belirtiler: kutu yerine liste */
+.signs{gap:0 24px}
+.signs li{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 0;font-weight:500}
+
+/* SSS: kutular yerine çizgiler */
+.faq{gap:0;border-top:1px solid var(--line)}
+details,details[open]{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+summary{padding:22px 0}
+details p{padding:0 0 22px}
+
+/* teklif bandı: düz lacivert */
+.cta .box{background:var(--navy-900)}
+.cta .box::after{display:none}
+
+/* iletişim ikonları sade */
+.cinfo .ic{background:none;width:30px;justify-content:start}
+.quote::before{display:none}
+.aside .card{border-color:#dbe3ec}
+.faq{margin:0;max-width:900px}
+
+/* ===== referans site düzeni (yerel hizmet firması) ===== */
+:root{--head:"Poppins",system-ui,sans-serif;--body:"Poppins",system-ui,sans-serif}
+body{font-size:15px;line-height:1.7}
+p{font-weight:400}
+h2{font-size:clamp(1.5rem,2.2vw,1.9rem);font-weight:700}
+.sec{padding:70px 0}
+.grey{background:#eef1f4}
+nav.main a{text-transform:uppercase;font-size:.8rem;font-weight:600;letter-spacing:.02em}
+.brand b{font-weight:800}
+.btn{border-radius:4px;font-weight:600}
+.topbar{font-size:.78rem}
+
+/* ortalanmış başlık */
+.shc{text-align:center;margin:0 auto 42px;max-width:680px}
+.shc h2{text-transform:uppercase;font-size:1.45rem;letter-spacing:.02em;color:var(--navy-900)}
+.shc h2::after{content:"";display:block;width:46px;height:3px;background:var(--blue-500);margin:14px auto 0}
+.shc p{margin-top:12px;font-size:.92rem}
+.bt{font-size:1.05rem;font-weight:600;color:var(--navy-900);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--blue-500);display:inline-block}
+
+/* bilgi şeridi */
+.infobar{background:var(--navy-900);color:#fff;position:relative;z-index:5}
+.infobar .wrap{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;align-items:center;gap:20px;padding:20px 0}
+.infobar a,.infobar div{display:flex;align-items:center;gap:14px}
+.infobar svg{width:30px;height:30px;color:var(--blue-400);flex:none}
+.infobar small{display:block;font-size:.75rem;color:#9fb6d3}
+.infobar b{font-size:.98rem;font-weight:600}
+.infobar .qbtn{background:#fff;color:var(--navy-900);padding:13px 22px;border-radius:4px;font-weight:600;font-size:.9rem}
+.infobar .qbtn svg{width:20px;height:20px;color:var(--wa)}
+
+/* üçlü düzen: liste, orta görsel, liste */
+.three{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:34px;align-items:center}
+.tlist{display:grid;gap:0}
+.ti{display:grid;grid-template-columns:64px 1fr 30px;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #dde3ea}
+.ti img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 1px #dde3ea}
+.ti b{display:block;font-size:.95rem;font-weight:600;color:var(--navy-900);line-height:1.35}
+.ti small{display:block;font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.ti i{width:30px;height:30px;border-radius:50%;border:1px solid #c8d2dd;display:grid;place-items:center;color:var(--muted);transition:.2s}
+.ti i svg{width:14px;height:14px}
+.ti:hover b{color:var(--blue-500)}
+.ti:hover i{background:var(--blue-500);border-color:var(--blue-500);color:#fff}
+.mid{position:relative;display:block;border-radius:6px;overflow:hidden;aspect-ratio:4/4.4}
+.mid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mid:hover img{transform:scale(1.04)}
+.mid span{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(6,22,46,.85));color:#fff;font-weight:600}
+
+/* whatsapp bandı */
+.wabar{margin:46px auto 0;max-width:760px;display:flex;align-items:center;gap:18px;border:2px solid var(--wa);border-radius:6px;padding:16px 22px;background:#f2fbf5}
+.wabar .wi{width:54px;height:54px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;flex:none}
+.wabar .wi svg{width:30px;height:30px}
+.wabar b{display:block;font-size:1.15rem;color:#14803c}
+.wabar small{display:block;font-size:.82rem;color:var(--muted)}
+.wabar em{margin-left:auto;font-style:normal;font-weight:600;color:#14803c;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.wabar em svg{width:16px;height:16px}
+
+/* SSS + görsel + form */
+.faqrow{align-items:start;grid-template-columns:1.25fr .85fr 1fr}
+.faqrow .faq{max-width:none}
+.faqrow details{background:#fff;border:1px solid #dde3ea;border-radius:3px;margin-bottom:6px}
+.faqrow summary{padding:11px 14px;font-size:.85rem;font-weight:600}
+.faqrow summary::after{font-size:1.1rem}
+.faqrow details p{padding:0 14px 14px;font-size:.85rem}
+.faqrow .faq{border:0}
+.midimg{background:#fff;border-radius:4px;overflow:hidden;border:1px solid #dde3ea}
+.midimg img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.midimg p{padding:16px 18px;font-size:.85rem}
+.qform{background:#fff;border:1px solid #dde3ea;border-radius:4px;padding:0 0 18px;display:grid;gap:8px;overflow:hidden}
+.qform .qh{display:flex;align-items:center;gap:10px;background:var(--blue-500);color:#fff;padding:13px 16px;margin-bottom:6px}
+.qform .qh svg{width:20px;height:20px}
+.qform .qh b{font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.qform input,.qform select,.qform textarea{margin:0 16px;width:calc(100% - 32px);padding:10px 12px;font-size:.85rem;border-radius:3px}
+.qform textarea{min-height:80px}
+.qform .kvkk{margin:4px 16px;font-size:.75rem}
+.qform .btn{margin:6px 16px 0;justify-content:center;width:calc(100% - 32px)}
+
+/* harita */
+.map iframe{display:block;width:100%;height:340px;border:0;filter:grayscale(.3)}
+
+/* iç sayfa bandı */
+.pband{position:relative;height:300px;background-size:cover;background-position:center 40%}
+.pband::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,22,46,.75),rgba(6,22,46,.25))}
+.pband .wrap{position:relative;height:100%}
+.tbox{position:absolute;left:0;bottom:-1px;background:#fff;padding:22px 30px 16px;border-radius:6px 6px 0 0;min-width:340px}
+.tbox h1{font-size:1.6rem;font-weight:700;color:var(--navy-900)}
+.tbox .crumbs{margin:6px 0 0;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.tbox .crumbs a:hover{color:var(--blue-500)}
+.plead{padding-top:26px}
+.plead p{font-size:1rem;color:var(--navy-700);max-width:780px;border-left:3px solid var(--blue-500);padding-left:16px}
+.plead + section{padding-top:40px}
+.obtn{display:flex;align-items:center;gap:14px;border:1px solid #dde3ea;border-left:5px solid var(--wa);padding:16px 18px;border-radius:4px}
+.obtn svg{width:30px;height:30px;color:var(--wa)}
+.obtn small{display:block;font-size:.8rem;color:var(--muted)}
+.obtn b{font-size:1.15rem;color:var(--wa);font-weight:600}
+.aside .links a{font-size:.88rem}
+.aside .links svg{width:24px;height:24px;padding:5px;border:1px solid #c8d2dd;border-radius:50%;color:var(--muted)}
+.aside .card h4{text-transform:uppercase;font-size:.85rem;letter-spacing:.03em;background:#eef1f4;margin:-28px -28px 10px;padding:14px 28px;border-bottom:1px solid #dde3ea}
+.prose h2{font-size:1.3rem}
+.prose p,.prose li{font-size:.95rem}
+
+@media (max-width:1000px){
+  .three,.faqrow{grid-template-columns:1fr}
+  .mid{aspect-ratio:16/10}
+  .infobar .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .infobar .wrap{grid-template-columns:1fr;gap:14px}
+  .pband{height:220px}
+  .tbox{min-width:0;right:0;padding:16px 18px 12px}
+  .tbox h1{font-size:1.25rem}
+  .wabar{flex-wrap:wrap}
+}
+.pband{padding:0}
+.aside .card.dark h4{background:none;margin:0 0 10px;padding:0;border:0;color:#fff;text-transform:none;font-size:1.05rem}
+.qform .kvkk{display:flex;gap:8px;align-items:flex-start}
+.qform .kvkk input{width:auto;margin:3px 0 0;padding:0}
+.hero .sub{padding-bottom:56px}
+.infobar .wrap{border-top:1px solid rgba(255,255,255,.12)}
+.testi{padding:70px 0}
+.refs-head{margin-top:50px}
+.infobar{padding:0}
