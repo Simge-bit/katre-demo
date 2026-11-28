@@ -231,32 +231,32 @@ BELGELER = [
 
 # Her ilçe için ayrı metin. Şablondan çoğaltılmış sayfa Google'da değer görmez.
 BOLGELER = [
-    dict(ad="Merkez", tam="Yalova Merkez", ek="Yalova Merkez'de", slug="yalova-merkez-su-deposu-temizligi", img="depolar.jpg",
+    dict(ad="Merkez", tam="Yalova Merkez", ek="Yalova Merkez'de", slug="yalova-merkez-su-deposu-temizligi", img="yalova-merkez.jpg",
          lead="Yalova Merkez'deki apartman, site ve iş yerlerinde su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti.",
          p=["Yalova Merkez'de apartman ve sitelerin büyük bölümünde çatı veya bodrum katında su deposu bulunur. Şebeke basıncının düştüğü saatlerde bina bu depodan beslenir. Depo düzenli temizlenmediğinde biriken tortu ve biyofilm binadaki tüm dairelerin suyunu etkiler.",
             "Katre, Yalova Merkez'deki apartman, site, iş yeri ve kamu binalarında su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti verir. Randevular bina yönetimiyle planlanır ve su kesintisi sakinlere önceden duyurulur."],
          yapi=["Apartman ve siteler", "İş hanları ve ofis binaları", "Okul ve yurtlar", "Restoran ve kafeler"]),
-    dict(ad="Çınarcık", tam="Çınarcık", ek="Çınarcık'ta", slug="cinarcik-su-deposu-temizligi", img="temiz-su.jpg",
+    dict(ad="Çınarcık", tam="Çınarcık", ek="Çınarcık'ta", slug="cinarcik-su-deposu-temizligi", img="yalova-kiyi.jpg",
          lead="Çınarcık'taki yazlık siteler ve apartmanlar için sezon öncesi su deposu temizliği ve dezenfeksiyon.",
          p=["Çınarcık'ta konutların önemli bir kısmı yazlık olarak kullanılır. Kış boyunca kullanılmayan depolarda su durgun kalır ve tortu, yosun ve bakteri oluşumu hızlanır. Bu nedenle yazlık sitelerde depo temizliğinin sezon açılmadan önce yapılması önerilir.",
             "Sezon öncesinde talep yoğunlaştığı için site yönetimlerinin randevuyu nisan ve mayıs aylarında planlaması önerilir. Katre, Çınarcık'taki yazlık site, apartman ve konaklama tesislerinde temizlik, dezenfeksiyon ve ekipman bakımı yapar."],
          yapi=["Yazlık siteler", "Apartmanlar", "Pansiyon ve oteller", "Restoranlar"]),
-    dict(ad="Armutlu", tam="Armutlu", ek="Armutlu'da", slug="armutlu-su-deposu-temizligi", img="hero.jpg",
+    dict(ad="Armutlu", tam="Armutlu", ek="Armutlu'da", slug="armutlu-su-deposu-temizligi", img="yalova-tepeler.jpg",
          lead="Armutlu'daki yazlık konutlar, termal tesisler ve oteller için su deposu temizliği ve dezenfeksiyon.",
          p=["Armutlu'da yazlık konutlar ve termal tesisler bir arada bulunur. Yaz aylarında nüfusun artmasıyla depolardaki su tüketimi de artar. Kış aylarında ise birçok depo kullanılmadan bekler.",
             "Termal tesislerde ve otellerde depo hijyeni misafir sağlığı açısından ayrıca önem taşır. Katre, Armutlu'daki tesisler ve siteler için sezon planına uygun bir temizlik takvimi hazırlar."],
          yapi=["Termal tesisler ve oteller", "Yazlık siteler", "Pansiyonlar", "Apartmanlar"]),
-    dict(ad="Termal", tam="Termal", ek="Termal'de", slug="termal-su-deposu-temizligi", img="dezenfeksiyon.jpg",
+    dict(ad="Termal", tam="Termal", ek="Termal'de", slug="termal-su-deposu-temizligi", img="yalova-sehir.jpg",
          lead="Termal'deki otel, kaplıca ve konaklama tesisleri için su deposu temizliği ve dezenfeksiyon.",
          p=["Termal ilçesi kaplıcaları ve otelleriyle bilinir. Otel ve konaklama tesislerinde su depoları yoğun kullanıldığı için tortu birikimi konutlara göre daha hızlı olur.",
             "Konaklama tesislerinde depo temizliği misafir yoğunluğunun düşük olduğu saatlerde planlanır. İş sonunda düzenlenen işlem formu, tesisin denetimlerde kullanabileceği bir kayıt oluşturur."],
          yapi=["Oteller ve kaplıca tesisleri", "Pansiyonlar", "Restoranlar", "Konutlar"]),
-    dict(ad="Altınova", tam="Altınova", ek="Altınova'da", slug="altinova-su-deposu-temizligi", img="temizlik.jpg",
+    dict(ad="Altınova", tam="Altınova", ek="Altınova'da", slug="altinova-su-deposu-temizligi", img="altinova.jpg",
          lead="Altınova'daki konutlar, tersaneler ve sanayi tesisleri için su deposu temizliği ve dezenfeksiyon.",
          p=["Altınova'da konutların yanı sıra tersaneler ve sanayi tesisleri yer alır. Fabrika ve tesislerdeki büyük hacimli depolar personelin içme ve kullanma suyunu karşıladığı için düzenli bakım ister.",
             "Katre, Altınova'da konut ve sitelerin yanında sanayi tesislerinin depolarında da temizlik ve dezenfeksiyon yapar. Büyük hacimli depolarda çalışma, üretimi aksatmayacak şekilde planlanır."],
          yapi=["Tersane ve sanayi tesisleri", "Fabrika ve depolar", "Apartman ve siteler", "İş yerleri"]),
-    dict(ad="Çiftlikköy", tam="Çiftlikköy", ek="Çiftlikköy'de", slug="ciftlikkoy-su-deposu-temizligi", img="ekip.jpg",
+    dict(ad="Çiftlikköy", tam="Çiftlikköy", ek="Çiftlikköy'de", slug="ciftlikkoy-su-deposu-temizligi", img="yalova-gunbatimi.jpg",
          lead="Çiftlikköy'deki yeni ve mevcut apartman ve sitelerde su deposu temizliği ve dezenfeksiyon.",
          p=["Çiftlikköy, Yalova merkezine komşu ve yeni konut projelerinin arttığı bir ilçedir. Yeni binalarda depo temizliği sık ihmal edilir. Oysa inşaat sonrasında depoda kalan toz, harç ve inşaat artıkları ilk temizlik yapılmadan suya karışır.",
             "Yeni teslim edilen sitelerde depo kullanıma açılmadan önce temizlenmeli ve dezenfekte edilmelidir. Katre, Çiftlikköy'deki apartman ve sitelerde ilk temizlik ve periyodik bakım hizmeti verir."],
@@ -443,7 +443,7 @@ def build():
 <div class="sec-head center rv"><span class="eyebrow">Çalışma Süreci</span><h2>Depo temizliği nasıl yapılır?</h2><p>Her uygulama aynı adımlarla ve aynı özenle yapılır.</p></div>
 {steps_html()}</div></section>
 
-<section class="areas" id="bolgeler"><div class="wrap">
+<section class="areas" id="bolgeler"><div class="abg" style="background-image:url(assets/img/yalova-gunbatimi.jpg)"></div><div class="wrap">
 <div class="rv"><span class="eyebrow">Hizmet Bölgeleri</span><h2>Yalova ve çevresinde hizmet</h2><p>Yalova'nın tüm ilçelerinde konut, site ve işletmelere hizmet veriyoruz. Randevu için bizi arayabilir veya WhatsApp üzerinden yazabilirsiniz.</p>
 <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="tel:{TEL}">{ic("phone")}Hemen arayın</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div></div>
 <div><div class="districts">{chips}</div><p class="dnote rv">Bursa ve Kocaeli'nin Yalova'ya yakın ilçelerine de hizmet verilir.</p></div>
@@ -472,7 +472,7 @@ def build():
 <p>Binalara gelen şebeke suyu temiz olsa bile su, musluğa ulaşmadan önce depoda bekler. Bakımı yapılmayan depolarda biriken tortu ve biyofilm, suyun kalitesini bozar ve sağlık riski oluşturur.</p>
 <p>Katre, Turan Avyüzen tarafından bu sorunu çözmek amacıyla kurulmuştur. Firma, Yalova ve çevresinde apartman, site, iş yeri, okul, otel ve fabrikalara su deposu temizliği, dezenfeksiyon, yalıtım ve ekipman bakımı hizmeti verir.</p>
 <p>Her uygulama, temizlikten teslime kadar aynı ekip tarafından yapılır. İş sonunda bina yönetimine yapılan işlemleri gösteren form ve fotoğraflar teslim edilir.</p></div>
-<div><div class="figure photo rv" style="margin-bottom:22px"><img src="assets/img/depolar.jpg" alt="Bina çatısındaki su depoları" loading="lazy"></div><div class="panel rv"><h3>Firma bilgileri</h3><div class="rows">{info}</div></div></div>
+<div><div class="figure photo rv" style="margin-bottom:22px"><img src="assets/img/depolar.jpg" alt="Bina çatısındaki plastik su deposu" loading="lazy"></div><div class="panel rv"><h3>Firma bilgileri</h3><div class="rows">{info}</div></div></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">İlkelerimiz</span><h2>Çalışma anlayışımız</h2></div><div class="values">{vhtml}</div></div></section>
 {belgeler_html()}
@@ -500,7 +500,7 @@ def build():
         hz = "".join(f'<li><a href="{s["slug"]}.html"><b>{s["name"]}</b></a> {s["short"][0].lower() + s["short"][1:]}</li>' for s in SERVICES)
         body = phero(f'{b["tam"]} Su Deposu Temizliği', b["lead"], img=b["img"], crumbs=[("index.html", "Anasayfa"), ("index.html#bolgeler", "Hizmet Bölgeleri"), ("", b["tam"])]) + f'''
 <section><div class="wrap cols"><article class="prose">
-<div class="figure photo rv"><img src="assets/img/{b["img"]}" alt="{b["tam"]} su deposu temizliği"></div>
+<div class="figure photo rv"><img src="assets/img/{b["img"]}" alt="{'Tersanede basınçlı suyla yıkama' if b['ad']=='Altınova' else 'Yalova manzarası'}"></div>
 <h2>{b["ek"]} su deposu temizliği</h2>
 <p>{b["p"][0]}</p><p>{b["p"][1]}</p>
 <h2>{b["ek"]} hizmet verdiğimiz yapılar</h2><ul>{yapi}</ul>

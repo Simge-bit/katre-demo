@@ -451,3 +451,7 @@ header.site.scrolled{box-shadow:0 10px 30px -18px rgba(10,35,71,.35)}
 .ref span{font-family:var(--head);font-weight:700;color:var(--navy-900);font-size:.88rem}
 @media (max-width:1080px){.quotes{grid-template-columns:1fr}.refs{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:600px){.refs{grid-template-columns:repeat(2,1fr)}}
+.areas{position:relative;overflow:hidden}
+.areas .abg{position:absolute;inset:0;background-size:cover;background-position:center 60%;opacity:.2}
+.areas::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy-950) 30%,rgba(7,26,54,.6))}
+.areas .wrap{position:relative;z-index:2}
