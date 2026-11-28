@@ -706,3 +706,8 @@ nav.main a{text-transform:uppercase;font-size:.8rem;font-weight:600;letter-spaci
 .svc .ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .svc:hover .ph img{transform:scale(1.1)}
 .svc:hover h3{color:var(--blue-200)}
+/* hizmet kartı: tam fotoğraf, altta gölge, üstüne gelince fotoğraf büyür */
+.svc{background:#0a2347}
+.svc::before,.svc:hover::before{height:62%;background:linear-gradient(to top,rgba(6,22,46,.95) 0%,rgba(6,22,46,.75) 45%,rgba(6,22,46,0) 100%);transition:none}
+.svc .ph img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .ph img{transform:scale(1.12)}

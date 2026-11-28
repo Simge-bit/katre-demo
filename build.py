@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Katre su deposu sitesi. python3 build.py ile docs/ altına üretir."""
-import json, os, re, shutil
+import json, os, re, shutil, time
+VER = str(int(time.time()))
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -288,7 +289,7 @@ def head(title, desc, path):
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={VER}">
 </head><body>'''
 
 def header(active):
