@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Katre su deposu sitesi. python3 build.py ile docs/ altına üretir."""
-import json, shutil
+import json, os, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-DIST = ROOT / "docs"
+DIST = Path(os.environ["KATRE_CIKTI"]) if os.environ.get("KATRE_CIKTI") else ROOT / "docs"
 SITE = "https://www.katresudeposu.com"
 PHONE = "+90 (536) 027 68 66"
 TEL = "+905360276866"
@@ -205,6 +205,64 @@ FAQ = [
 
 ILCELER = "Merkez Altınova Armutlu Çınarcık Çiftlikköy Termal".split()
 
+# Müşteri yorumları ve referanslar. İlk işlerden sonra doldurulur, boşken bölüm görünmez.
+# Yorum için müşterinin onayını alın. Örnek kayıt:
+# dict(ad="Ahmet Y.", yer="Çınarcık, site yöneticisi", metin="...", puan=5)
+YORUMLAR = []
+# Referans: ad zorunlu, logo varsa src/img/ içine koyup dosya adını yazın.
+# dict(ad="Örnek Sitesi", logo=None)
+REFERANSLAR = []
+
+import os
+if DEMO or os.environ.get("KATRE_ORNEK"):  # örnekler sadece demoda görünür, DEMO=False olunca kalkar
+    YORUMLAR = [dict(ad="Örnek Müşteri 1", yer="Çınarcık, site yöneticisi", metin="Bu alan örnek yorumdur. Gerçek müşteri yorumu geldiğinde buraya yazılacak.", puan=5),
+                dict(ad="Örnek Müşteri 2", yer="Yalova Merkez, apartman yöneticisi", metin="Bu alan örnek yorumdur. Gerçek müşteri yorumu geldiğinde buraya yazılacak.", puan=5),
+                dict(ad="Örnek Müşteri 3", yer="Termal, otel işletmecisi", metin="Bu alan örnek yorumdur. Gerçek müşteri yorumu geldiğinde buraya yazılacak.", puan=5)]
+    REFERANSLAR = [dict(ad=f"Örnek Referans {i}", logo=None) for i in range(1, 7)]
+
+# Belgeler. Dosyayı src/belgeler/ içine koyup "dosya" alanına adını yaz.
+# Dosyası olmayan belge demoda "Belge eklenecek" olarak, yayında hiç görünmez.
+BELGELER = [
+    dict(icon="shield", ad="Biyosidal ürün ruhsatları", acik="Dezenfeksiyonda kullanılan ürünlerin Sağlık Bakanlığı ruhsatları", dosya=None),
+    dict(icon="doc", ad="Güvenlik bilgi formları", acik="Kullanılan kimyasal ürünlerin güvenlik bilgi formları", dosya=None),
+    dict(icon="check", ad="İşlem formu örneği", acik="Her uygulama sonunda bina yönetimine teslim edilen temizlik ve dezenfeksiyon formu", dosya=None),
+    dict(icon="key", ad="Vergi levhası", acik="Firmanın resmi kayıt belgesi", dosya=None),
+]
+
+# Her ilçe için ayrı metin. Şablondan çoğaltılmış sayfa Google'da değer görmez.
+BOLGELER = [
+    dict(ad="Merkez", tam="Yalova Merkez", ek="Yalova Merkez'de", slug="yalova-merkez-su-deposu-temizligi", img="depolar.jpg",
+         lead="Yalova Merkez'deki apartman, site ve iş yerlerinde su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti.",
+         p=["Yalova Merkez'de apartman ve sitelerin büyük bölümünde çatı veya bodrum katında su deposu bulunur. Şebeke basıncının düştüğü saatlerde bina bu depodan beslenir. Depo düzenli temizlenmediğinde biriken tortu ve biyofilm binadaki tüm dairelerin suyunu etkiler.",
+            "Katre, Yalova Merkez'deki apartman, site, iş yeri ve kamu binalarında su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti verir. Randevular bina yönetimiyle planlanır ve su kesintisi sakinlere önceden duyurulur."],
+         yapi=["Apartman ve siteler", "İş hanları ve ofis binaları", "Okul ve yurtlar", "Restoran ve kafeler"]),
+    dict(ad="Çınarcık", tam="Çınarcık", ek="Çınarcık'ta", slug="cinarcik-su-deposu-temizligi", img="temiz-su.jpg",
+         lead="Çınarcık'taki yazlık siteler ve apartmanlar için sezon öncesi su deposu temizliği ve dezenfeksiyon.",
+         p=["Çınarcık'ta konutların önemli bir kısmı yazlık olarak kullanılır. Kış boyunca kullanılmayan depolarda su durgun kalır ve tortu, yosun ve bakteri oluşumu hızlanır. Bu nedenle yazlık sitelerde depo temizliğinin sezon açılmadan önce yapılması önerilir.",
+            "Sezon öncesinde talep yoğunlaştığı için site yönetimlerinin randevuyu nisan ve mayıs aylarında planlaması önerilir. Katre, Çınarcık'taki yazlık site, apartman ve konaklama tesislerinde temizlik, dezenfeksiyon ve ekipman bakımı yapar."],
+         yapi=["Yazlık siteler", "Apartmanlar", "Pansiyon ve oteller", "Restoranlar"]),
+    dict(ad="Armutlu", tam="Armutlu", ek="Armutlu'da", slug="armutlu-su-deposu-temizligi", img="hero.jpg",
+         lead="Armutlu'daki yazlık konutlar, termal tesisler ve oteller için su deposu temizliği ve dezenfeksiyon.",
+         p=["Armutlu'da yazlık konutlar ve termal tesisler bir arada bulunur. Yaz aylarında nüfusun artmasıyla depolardaki su tüketimi de artar. Kış aylarında ise birçok depo kullanılmadan bekler.",
+            "Termal tesislerde ve otellerde depo hijyeni misafir sağlığı açısından ayrıca önem taşır. Katre, Armutlu'daki tesisler ve siteler için sezon planına uygun bir temizlik takvimi hazırlar."],
+         yapi=["Termal tesisler ve oteller", "Yazlık siteler", "Pansiyonlar", "Apartmanlar"]),
+    dict(ad="Termal", tam="Termal", ek="Termal'de", slug="termal-su-deposu-temizligi", img="dezenfeksiyon.jpg",
+         lead="Termal'deki otel, kaplıca ve konaklama tesisleri için su deposu temizliği ve dezenfeksiyon.",
+         p=["Termal ilçesi kaplıcaları ve otelleriyle bilinir. Otel ve konaklama tesislerinde su depoları yoğun kullanıldığı için tortu birikimi konutlara göre daha hızlı olur.",
+            "Konaklama tesislerinde depo temizliği misafir yoğunluğunun düşük olduğu saatlerde planlanır. İş sonunda düzenlenen işlem formu, tesisin denetimlerde kullanabileceği bir kayıt oluşturur."],
+         yapi=["Oteller ve kaplıca tesisleri", "Pansiyonlar", "Restoranlar", "Konutlar"]),
+    dict(ad="Altınova", tam="Altınova", ek="Altınova'da", slug="altinova-su-deposu-temizligi", img="temizlik.jpg",
+         lead="Altınova'daki konutlar, tersaneler ve sanayi tesisleri için su deposu temizliği ve dezenfeksiyon.",
+         p=["Altınova'da konutların yanı sıra tersaneler ve sanayi tesisleri yer alır. Fabrika ve tesislerdeki büyük hacimli depolar personelin içme ve kullanma suyunu karşıladığı için düzenli bakım ister.",
+            "Katre, Altınova'da konut ve sitelerin yanında sanayi tesislerinin depolarında da temizlik ve dezenfeksiyon yapar. Büyük hacimli depolarda çalışma, üretimi aksatmayacak şekilde planlanır."],
+         yapi=["Tersane ve sanayi tesisleri", "Fabrika ve depolar", "Apartman ve siteler", "İş yerleri"]),
+    dict(ad="Çiftlikköy", tam="Çiftlikköy", ek="Çiftlikköy'de", slug="ciftlikkoy-su-deposu-temizligi", img="ekip.jpg",
+         lead="Çiftlikköy'deki yeni ve mevcut apartman ve sitelerde su deposu temizliği ve dezenfeksiyon.",
+         p=["Çiftlikköy, Yalova merkezine komşu ve yeni konut projelerinin arttığı bir ilçedir. Yeni binalarda depo temizliği sık ihmal edilir. Oysa inşaat sonrasında depoda kalan toz, harç ve inşaat artıkları ilk temizlik yapılmadan suya karışır.",
+            "Yeni teslim edilen sitelerde depo kullanıma açılmadan önce temizlenmeli ve dezenfekte edilmelidir. Katre, Çiftlikköy'deki apartman ve sitelerde ilk temizlik ve periyodik bakım hizmeti verir."],
+         yapi=["Yeni teslim edilen siteler", "Apartmanlar", "Okul ve kurumlar", "İş yerleri"]),
+]
+
 NAV = [("index.html", "Anasayfa"), ("hakkimizda.html", "Hakkımızda"), ("hizmetlerimiz.html", "Hizmetlerimiz"), ("calisma-sureci.html", "Çalışma Süreci"), ("iletisim.html", "İletişim")]
 
 # ---------- şablon ----------
@@ -247,10 +305,12 @@ def cta():
 def footer():
     svc = "".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
     demo = ' Bu site bir tasarım demosudur.' if DEMO else ''
+    bol = "".join(f'<li><a href="{b["slug"]}.html">{b["tam"]}</a></li>' for b in BOLGELER)
     return f'''<footer class="site"><div class="wrap"><div class="fcols">
 <div>{brand()}<p class="fabout">Katre, Yalova ve çevresinde konut, site ve işletmelere su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti verir.</p></div>
 <div><h4>Hizmetlerimiz</h4><ul>{svc}</ul></div>
-<div><h4>Kurumsal</h4><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="calisma-sureci.html">Çalışma Süreci</a></li><li><a href="index.html#sss">Sıkça Sorulan Sorular</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+<div><h4>Kurumsal</h4><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="calisma-sureci.html">Çalışma Süreci</a></li><li><a href="hakkimizda.html#belgeler">Belgelerimiz</a></li><li><a href="index.html#sss">Sıkça Sorulan Sorular</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+<div><h4>Hizmet Bölgeleri</h4><ul>{bol}</ul></div>
 <div class="fc"><h4>İletişim</h4><ul>
 <li>{ic("phone")}<a href="tel:{TEL}">Telefonla arayın</a></li>
 <li>{ic("mail")}<a href="mailto:{MAIL}">{MAIL}</a></li>
@@ -270,6 +330,35 @@ def phero(title, lead, crumbs, img="depolar.jpg"):
     c = ' / '.join([f'<a href="{h}">{t}</a>' for h, t in crumbs[:-1]] + [crumbs[-1][1]])
     return f'<section class="phero"><div class="phbg" style="background-image:url(assets/img/{img})"></div><div class="wrap"><div class="crumbs">{c}</div><h1>{title}</h1><p>{lead}</p></div></section>'
 
+def belgeler_html():
+    kart = []
+    for b in BELGELER:
+        if b["dosya"]:
+            alt = f'<a class="more" href="belgeler/{b["dosya"]}" target="_blank" rel="noopener">Belgeyi görüntüle {ic("arrow")}</a>'
+        elif DEMO:
+            alt = '<span class="pending">Belge eklenecek</span>'
+        else:
+            continue
+        kart.append(f'<div class="doc rv"><div class="ic">{ic(b["icon"])}</div><h3>{b["ad"]}</h3><p>{b["acik"]}</p>{alt}</div>')
+    if not kart:
+        return ""
+    return f'''<section class="docs" id="belgeler"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Belgelerimiz</span><h2>Belgelerimiz</h2>
+<p>Uygulamalarda kullanılan ürünlerin ruhsatları ve firmamıza ait belgeler aşağıda yer alır.</p></div><div class="doc-grid">{"".join(kart)}</div></div></section>'''
+
+def yorumlar_html():
+    if not YORUMLAR and not REFERANSLAR:
+        return ""
+    star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>'
+    yor = "".join(f'''<figure class="quote rv"><div class="stars">{star * y.get("puan", 5)}</div><blockquote>{y["metin"]}</blockquote>
+<figcaption><span class="av">{y["ad"][0]}</span><span><b>{y["ad"]}</b><small>{y["yer"]}</small></span></figcaption></figure>''' for y in YORUMLAR)
+    ref = "".join((f'<div class="ref rv"><img src="assets/img/{r["logo"]}" alt="{r["ad"]}"></div>' if r.get("logo") else f'<div class="ref rv"><span>{r["ad"]}</span></div>') for r in REFERANSLAR)
+    out = '<section class="testi"><div class="wrap">'
+    if YORUMLAR:
+        out += f'<div class="sec-head center rv"><span class="eyebrow">Müşteri Yorumları</span><h2>Müşterilerimiz ne diyor?</h2></div><div class="quotes">{yor}</div>'
+    if REFERANSLAR:
+        out += f'<div class="refs-head rv">Hizmet verdiğimiz kurum ve siteler</div><div class="refs">{ref}</div>'
+    return out + '</div></section>'
+
 def svc_cards():
     out = []
     for i, s in enumerate(SERVICES):
@@ -283,9 +372,11 @@ def steps_html():
 def faq_html():
     return '<div class="faq">' + "".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ) + '</div>'
 
-def aside(active=None):
+def aside(active=None, bolge=None):
+    blinks = "".join(f'<a href="{b["slug"]}.html"{" class=on" if b["slug"]==bolge else ""}>{b["tam"]}{ic("arrow")}</a>' for b in BOLGELER)
     links = "".join(f'<a href="{s["slug"]}.html"{" class=on" if s["slug"]==active else ""}>{s["name"]}{ic("arrow")}</a>' for s in SERVICES)
     return f'''<aside class="aside"><div class="card"><h4>Hizmetlerimiz</h4><div class="links">{links}</div></div>
+<div class="card"><h4>Hizmet bölgeleri</h4><div class="links">{blinks}</div></div>
 <div class="card dark"><h4>Teklif alın</h4><p>Depo hacmini ve ilçenizi iletin, size aynı gün içinde dönüş yapalım.</p>
 <a class="btn btn-primary" href="tel:{TEL}">{ic("phone")}Hemen arayın</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div></aside>'''
 
@@ -297,6 +388,7 @@ def build():
     shutil.copy(ROOT / "src/style.css", DIST / "assets/style.css")
     shutil.copy(ROOT / "src/main.js", DIST / "assets/main.js")
     shutil.copytree(ROOT / "src/img", DIST / "assets/img", ignore=shutil.ignore_patterns("*.md"))
+    shutil.copytree(ROOT / "src/belgeler", DIST / "belgeler", ignore=shutil.ignore_patterns(".*"))
     (DIST / "assets/logo.svg").write_text(LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf-8")
 
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": FIRM, "url": SITE, "telephone": TEL, "email": MAIL,
@@ -315,7 +407,7 @@ def build():
     rows = "".join(f'<div class="row"><span>{a}</span><b>{b}</b></div>' for a, b in [
         ("Önerilen temizlik aralığı", "6 ayda bir"), ("Okul, hastane ve gıda işletmeleri", "Daha sık"),
         ("Sel veya su baskını sonrası", "Hemen"), ("Suda renk, koku veya tat değişikliği", "Hemen")])
-    chips = "".join(f'<div class="dist rv">{ic("pin")}<b>{x}</b></div>' for x in ILCELER)
+    chips = "".join(f'<a class="dist rv" href="{b["slug"]}.html">{ic("pin")}<b>{b["ad"]}</b></a>' for b in BOLGELER)
 
     home = f'''
 <section class="hero"><div class="wrap">
@@ -351,12 +443,13 @@ def build():
 <div class="sec-head center rv"><span class="eyebrow">Çalışma Süreci</span><h2>Depo temizliği nasıl yapılır?</h2><p>Her uygulama aynı adımlarla ve aynı özenle yapılır.</p></div>
 {steps_html()}</div></section>
 
-<section class="areas"><div class="wrap">
+<section class="areas" id="bolgeler"><div class="wrap">
 <div class="rv"><span class="eyebrow">Hizmet Bölgeleri</span><h2>Yalova ve çevresinde hizmet</h2><p>Yalova'nın tüm ilçelerinde konut, site ve işletmelere hizmet veriyoruz. Randevu için bizi arayabilir veya WhatsApp üzerinden yazabilirsiniz.</p>
 <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="tel:{TEL}">{ic("phone")}Hemen arayın</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a></div></div>
 <div><div class="districts">{chips}</div><p class="dnote rv">Bursa ve Kocaeli'nin Yalova'ya yakın ilçelerine de hizmet verilir.</p></div>
 </div></section>
 
+{yorumlar_html()}
 <section id="sss"><div class="wrap">
 <div class="sec-head center rv"><span class="eyebrow">SSS</span><h2>Sıkça sorulan sorular</h2></div>
 {faq_html()}</div></section>
@@ -382,6 +475,7 @@ def build():
 <div><div class="figure photo rv" style="margin-bottom:22px"><img src="assets/img/depolar.jpg" alt="Bina çatısındaki su depoları" loading="lazy"></div><div class="panel rv"><h3>Firma bilgileri</h3><div class="rows">{info}</div></div></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">İlkelerimiz</span><h2>Çalışma anlayışımız</h2></div><div class="values">{vhtml}</div></div></section>
+{belgeler_html()}
 {cta()}'''
     page("hakkimizda.html", "Hakkımızda | Katre Su Deposu Temizliği", "Katre, Yalova ve çevresinde su deposu temizliği, dezenfeksiyon ve yalıtım hizmeti verir.", "hakkimizda.html", about)
 
@@ -399,6 +493,23 @@ def build():
 <section class="why" id="sss"><div class="wrap" style="display:block"><div class="sec-head center rv"><span class="eyebrow">SSS</span><h2>Sıkça sorulan sorular</h2></div>{faq_html()}</div></section>
 <div style="height:96px"></div>{cta()}'''
         page(s["slug"] + ".html", s["title"] + " | Katre", s["desc"], "hizmetlerimiz.html", body)
+
+    # ilçe sayfaları
+    for b in BOLGELER:
+        yapi = "".join(f"<li>{y}</li>" for y in b["yapi"])
+        hz = "".join(f'<li><a href="{s["slug"]}.html"><b>{s["name"]}</b></a> {s["short"][0].lower() + s["short"][1:]}</li>' for s in SERVICES)
+        body = phero(f'{b["tam"]} Su Deposu Temizliği', b["lead"], img=b["img"], crumbs=[("index.html", "Anasayfa"), ("index.html#bolgeler", "Hizmet Bölgeleri"), ("", b["tam"])]) + f'''
+<section><div class="wrap cols"><article class="prose">
+<div class="figure photo rv"><img src="assets/img/{b["img"]}" alt="{b["tam"]} su deposu temizliği"></div>
+<h2>{b["ek"]} su deposu temizliği</h2>
+<p>{b["p"][0]}</p><p>{b["p"][1]}</p>
+<h2>{b["ek"]} hizmet verdiğimiz yapılar</h2><ul>{yapi}</ul>
+<h2>Uygulanan hizmetler</h2><ul>{hz}</ul>
+<p>Su depolarının yılda en az iki kez temizlenmesi önerilir. {b["ek"]} randevu almak için bizi arayabilir veya WhatsApp üzerinden yazabilirsiniz.</p>
+</article>{aside(bolge=b["slug"])}</div></section>
+<section class="why"><div class="wrap" style="display:block"><div class="sec-head center rv"><span class="eyebrow">Çalışma Süreci</span><h2>Depo temizliği nasıl yapılır?</h2></div>{steps_html()}</div></section>
+<div style="height:96px"></div>{cta()}'''
+        page(b["slug"] + ".html", f'{b["tam"]} Su Deposu Temizliği | Katre', b["lead"] + " Teklif için arayın.", "", body)
 
     # çalışma süreci
     det = [
@@ -451,7 +562,7 @@ def build():
 </div></section>'''
     page("iletisim.html", "İletişim | Katre Su Deposu Temizliği", "Su deposu temizliği teklifi için Katre ile iletişime geçin. Telefon, WhatsApp ve e-posta.", "iletisim.html", contact)
 
-    pages = ["", "hakkimizda.html", "hizmetlerimiz.html", "calisma-sureci.html", "iletisim.html"] + [s["slug"] + ".html" for s in SERVICES]
+    pages = ["", "hakkimizda.html", "hizmetlerimiz.html", "calisma-sureci.html", "iletisim.html"] + [s["slug"] + ".html" for s in SERVICES] + [b["slug"] + ".html" for b in BOLGELER]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages) + "</urlset>", encoding="utf-8")
     (DIST / ".nojekyll").write_text("")
     (DIST / "robots.txt").write_text(("User-agent: *\nDisallow: /\n" if DEMO else f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n"), encoding="utf-8")
