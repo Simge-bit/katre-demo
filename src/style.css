@@ -701,3 +701,8 @@ nav.main a{text-transform:uppercase;font-size:.8rem;font-weight:600;letter-spaci
 .refs-head{margin-top:50px}
 .infobar{padding:0}
 .credit a{color:#fff;font-weight:600;border-bottom:1px solid rgba(255,255,255,.3)}.credit a:hover{border-color:#fff}
+/* hizmet kartı: üstüne gelince lacivert dolmasın, fotoğraf büyüsün */
+.svc:hover::before{height:57%}
+.svc .ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .ph img{transform:scale(1.1)}
+.svc:hover h3{color:var(--blue-200)}
