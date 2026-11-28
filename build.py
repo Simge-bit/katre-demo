@@ -453,6 +453,7 @@ def build():
 
     pages = ["", "hakkimizda.html", "hizmetlerimiz.html", "calisma-sureci.html", "iletisim.html"] + [s["slug"] + ".html" for s in SERVICES]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages) + "</urlset>", encoding="utf-8")
+    (DIST / ".nojekyll").write_text("")
     (DIST / "robots.txt").write_text(("User-agent: *\nDisallow: /\n" if DEMO else f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n"), encoding="utf-8")
     print("tamam:", len(list(DIST.glob("*.html"))), "sayfa")
 
