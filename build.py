@@ -325,7 +325,7 @@ def footer():
 <li>{ic("pin")}Yalova ve çevresi</li>
 <li>{ic("clock")}7/24 destek hattı</li></ul></div>
 </div>
-<div class="fbottom"><span>© 2026 {FIRM}. Tüm hakları saklıdır.{demo}</span><span>Yetkili Turan Avyüzen</span></div></div></footer>
+<div class="fbottom"><span>© 2026 {FIRM}. Tüm hakları saklıdır.{demo}</span><span class="credit">Web tasarım ve yazılım <a href="https://scaffoldtr.dev" target="_blank" rel="noopener">Scaffold</a></span></div></div></footer>
 <a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">{WA_ICON}</a>
 <a class="call-float" href="tel:{TEL}" aria-label="Hemen arayın">{ic("phone")}</a>
 <script src="assets/main.js"></script></body></html>'''
